@@ -1,0 +1,17 @@
+﻿district,dataset,column,total_records,available_values,missing_values,completeness_percentage
+kadapa,hospitals,hospital_id,1,1,0,100.0
+kadapa,hospitals,hospital_name,1,1,0,100.0
+kadapa,hospitals,house_no,1,1,0,100.0
+kadapa,hospitals,street,1,0,1,0.0
+kadapa,hospitals,locality,1,0,1,0.0
+kadapa,hospitals,municipality,1,0,1,0.0
+kadapa,hospitals,district,1,1,0,100.0
+kadapa,hospitals,hospital_type,1,1,0,100.0
+kadapa,hospitals,established_year,1,1,0,100.0
+kadapa,hospitals,data_source,1,1,0,100.0
+kadapa,hospitals,collected_at,1,1,0,100.0
+kadapa,doctors,hospital_id,11,11,0,100.0
+kadapa,doctors,doctor_name,11,9,2,81.82
+kadapa,doctors,specialization,11,11,0,100.0
+kadapa,doctors,data_source,11,11,0,100.0
+kadapa,doctors,collected_at,11,11,0,100.0

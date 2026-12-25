@@ -1,0 +1,813 @@
+import csv
+import json
+import re
+import unicodedata
+
+from pathlib import Path
+from collections import defaultdict, Counter
+
+from openpyxl import load_workbook
+
+
+# ==========================================
+# 1. CONFIGURATION
+# ==========================================
+
+BASE_DIR = Path(__file__).resolve().parents[2]
+
+RAW_DIR = BASE_DIR / "data" / "raw"
+EXPORT_DIR = BASE_DIR / "data" / "portal_exports"
+MATCHED_DIR = BASE_DIR / "data" / "matched"
+
+DISTRICTS = {
+    "kurnool": {
+        "raw": "partial_raw_hospitals.csv",
+        "export": "kurnool.csv",
+        "raw_count": 111,
+        "export_count": 112
+    },
+    "nandyal": {
+        "raw": "raw_hospitals.csv",
+        "export": "nandyal.xlsx",
+        "raw_count": 63,
+        "export_count": 63
+    },
+    "anantapur": {
+        "raw": "raw_hospitals.csv",
+        "export": "anantapur.xlsx",
+        "raw_count": 94,
+        "export_count": 94
+    }
+}
+
+MISSING_VALUES = {
+    "", "--NA--", "NA", "N/A",
+    "NULL", "NONE", "-", ",",
+    "NOT AVAILABLE"
+}
+
+EXPORT_COLUMNS = [
+    "hospital_name",
+    "hospital_type",
+    "contact_number",
+    "address",
+    "city",
+    "district",
+    "state",
+    "specialities"
+]
+
+
+# ==========================================
+# 2. BASIC TEXT CLEANING
+# ==========================================
+
+def clean_text(value):
+
+    if value is None:
+        return ""
+
+    value = " ".join(str(value).split())
+
+    if value.upper() in MISSING_VALUES:
+        return ""
+
+    return value
+
+
+def normalize(value):
+
+    value = clean_text(value)
+
+    value = unicodedata.normalize("NFKC", value)
+
+    value = value.upper()
+
+    return re.sub(r"[^A-Z0-9]", "", value)
+
+
+def normalize_district(value):
+
+    key = normalize(value)
+
+    mapping = {
+        "KURNOOL": "kurnool",
+        "NANDHYALA": "nandyal",
+        "NANDYALA": "nandyal",
+        "NANDYAL": "nandyal",
+        "ANANTHAPURAMU": "anantapur",
+        "ANANTAPURAMU": "anantapur",
+        "ANANTAPUR": "anantapur"
+    }
+
+    return mapping.get(key, key.lower())
+
+
+# ==========================================
+# 3. READ RAW SCRAPED DATA
+# ==========================================
+
+def read_raw_data(path):
+
+    with open(
+        path,
+        encoding="utf-8-sig",
+        newline=""
+    ) as file:
+
+        return list(csv.DictReader(file))
+
+
+# ==========================================
+# 4. READ PORTAL CSV
+# ==========================================
+
+def read_portal_csv(path):
+
+    records = []
+
+    with open(
+        path,
+        encoding="utf-8-sig",
+        newline=""
+    ) as file:
+
+        reader = csv.reader(
+            file,
+            delimiter="^"
+        )
+
+        for row_number, row in enumerate(reader, 1):
+
+            if not row or not any(row):
+                continue
+
+            if normalize(row[0]) == "HOSPITALNAME":
+                continue
+
+            # Remove trailing empty delimiter.
+            if len(row) == 9 and not row[-1].strip():
+                row = row[:-1]
+
+            if len(row) != 8:
+
+                raise ValueError(
+                    f"Invalid CSV row: {row_number}, "
+                    f"columns found: {len(row)}"
+                )
+
+            record = dict(zip(
+                EXPORT_COLUMNS,
+                map(clean_text, row)
+            ))
+
+            record["portal_row"] = row_number
+
+            records.append(record)
+
+    return records
+
+
+# ==========================================
+# 5. READ PORTAL EXCEL
+# ==========================================
+
+def read_portal_excel(path):
+
+    workbook = load_workbook(
+        path,
+        read_only=True,
+        data_only=True
+    )
+
+    sheet = workbook.active
+
+    records = []
+
+    header_found = False
+
+    try:
+
+        for row_number, row in enumerate(
+            sheet.iter_rows(values_only=True),
+            1
+        ):
+
+            if not row or not any(
+                value is not None for value in row
+            ):
+                continue
+
+            if normalize(row[0]) == "HOSPITALNAME":
+
+                header_found = True
+                continue
+
+            if not header_found:
+                continue
+
+            if not clean_text(row[0]):
+                continue
+
+            if len(row) != 8:
+
+                raise ValueError(
+                    f"Invalid Excel row: {row_number}"
+                )
+
+            record = dict(zip(
+                EXPORT_COLUMNS,
+                map(clean_text, row)
+            ))
+
+            record["portal_row"] = row_number
+
+            records.append(record)
+
+    finally:
+
+        workbook.close()
+
+    if not header_found:
+
+        raise ValueError(
+            f"Hospital header not found: {path}"
+        )
+
+    return records
+
+
+def read_portal_data(path):
+
+    if path.suffix.lower() == ".csv":
+
+        return read_portal_csv(path)
+
+    if path.suffix.lower() == ".xlsx":
+
+        return read_portal_excel(path)
+
+    raise ValueError(
+        f"Unsupported file format: {path}"
+    )
+
+
+# ==========================================
+# 6. HOSPITAL MATCHING KEY
+# ==========================================
+
+def hospital_key(record):
+
+    return (
+        normalize(record.get("hospital_name")),
+        normalize_district(record.get("district"))
+    )
+
+
+# ==========================================
+# 7. ADDRESS COMPARISON
+# ==========================================
+
+def address_matches(raw, portal):
+
+    house_no = normalize(
+        raw.get("house_no")
+    )
+
+    address = normalize(
+        portal.get("address")
+    )
+
+    # Require a reasonably specific address
+    # containing at least one digit.
+
+    if len(house_no) < 5:
+        return False
+
+    if not any(c.isdigit() for c in house_no):
+        return False
+
+    if not address:
+        return False
+
+    return (
+        house_no == address
+        or house_no in address
+    )
+
+
+# ==========================================
+# 8. GOVERNMENT HOSPITAL TOWN CANDIDATE
+# ==========================================
+
+def extract_candidate_city(name):
+
+    name = clean_text(name).upper()
+
+    name = name.replace(".", "")
+
+    pattern = (
+        r"^(CHC|PHC|UPHC|AH|GGH|"
+        r"AREA HOSPITAL|"
+        r"GOVERNMENT GENERAL HOSPITAL)"
+        r"[\s,\-]+(.+)$"
+    )
+
+    match = re.match(pattern, name)
+
+    if not match:
+        return ""
+
+    city = match.group(2).strip(" ,-")
+
+    return city.title()
+
+
+# ==========================================
+# 9. BUILD MATCHED RECORD
+# ==========================================
+
+def build_matched_record(raw, portal, method):
+
+    record = dict(raw)
+
+    record["portal_hospital_name"] = portal[
+        "hospital_name"
+    ]
+
+    record["portal_city"] = portal["city"]
+
+    record["portal_address"] = portal["address"]
+
+    record["portal_contact_number"] = portal[
+        "contact_number"
+    ]
+
+    record["portal_row"] = portal["portal_row"]
+
+    record["matching_method"] = method
+
+    record["candidate_city"] = (
+        extract_candidate_city(
+            raw["hospital_name"]
+        )
+    )
+
+    flags = []
+
+    if not portal["city"]:
+
+        flags.append("MISSING_CITY")
+
+    if not portal["address"]:
+
+        flags.append("MISSING_ADDRESS")
+
+    if not portal["contact_number"]:
+
+        flags.append("MISSING_CONTACT")
+
+    if not address_matches(raw, portal):
+
+        flags.append("ADDRESS_NOT_CONFIRMED")
+
+    if (
+        normalize(raw.get("hospital_type"))
+        != normalize(portal.get("hospital_type"))
+    ):
+
+        flags.append("HOSPITAL_TYPE_CONFLICT")
+
+    if record["candidate_city"]:
+
+        if (
+            normalize(record["candidate_city"])
+            != normalize(portal["city"])
+        ):
+
+            flags.append("GOVERNMENT_TOWN_REVIEW")
+
+    municipality = clean_text(
+        raw.get("municipality")
+    )
+
+    if municipality:
+
+        municipality = re.sub(
+            r"\s*\(Urban\)\s*$",
+            "",
+            municipality,
+            flags=re.IGNORECASE
+        )
+
+        if (
+            normalize(municipality)
+            != normalize(portal["city"])
+        ):
+
+            flags.append("CITY_CONFLICT")
+
+    if (
+        normalize(portal["city"])
+        == "KURNOOL"
+        and normalize_district(raw["district"])
+        == "nandyal"
+    ):
+
+        flags.append("DISTRICT_CITY_REVIEW")
+
+    record["location_flags"] = "|".join(flags)
+
+    # A matched record is not necessarily
+    # a verified location.
+
+    record["location_status"] = "UNVERIFIED"
+
+    return record
+
+
+# ==========================================
+# 10. MATCH HOSPITAL DATASETS
+# ==========================================
+
+def match_hospitals(raw_records, portal_records):
+
+    raw_groups = defaultdict(list)
+
+    portal_groups = defaultdict(list)
+
+    for raw in raw_records:
+
+        raw_groups[hospital_key(raw)].append(raw)
+
+    for portal in portal_records:
+
+        portal_groups[
+            hospital_key(portal)
+        ].append(portal)
+
+    matched = []
+
+    unmatched = []
+
+    used_portal_rows = set()
+
+    for key, raw_group in raw_groups.items():
+
+        candidates = portal_groups.get(key, [])
+
+        for raw in raw_group:
+
+            selected = None
+
+            method = ""
+
+            if (
+                len(raw_group) == 1
+                and len(candidates) == 1
+            ):
+
+                selected = candidates[0]
+
+                method = "UNIQUE_NAME_DISTRICT"
+
+            elif candidates:
+
+                address_candidates = [
+                    portal
+                    for portal in candidates
+                    if address_matches(raw, portal)
+                ]
+
+                if len(address_candidates) == 1:
+
+                    candidate = address_candidates[0]
+
+                    competing_raw = [
+                        item
+                        for item in raw_group
+                        if address_matches(
+                            item,
+                            candidate
+                        )
+                    ]
+
+                    if len(competing_raw) == 1:
+
+                        selected = candidate
+
+                        method = (
+                            "NAME_DISTRICT_ADDRESS"
+                        )
+
+            if (
+                selected is not None
+                and selected["portal_row"]
+                not in used_portal_rows
+            ):
+
+                matched.append(
+                    build_matched_record(
+                        raw,
+                        selected,
+                        method
+                    )
+                )
+
+                used_portal_rows.add(
+                    selected["portal_row"]
+                )
+
+            else:
+
+                record = dict(raw)
+
+                record["candidate_count"] = len(
+                    candidates
+                )
+
+                record["candidate_portal_rows"] = (
+                    "|".join(
+                        str(p["portal_row"])
+                        for p in candidates
+                    )
+                )
+
+                record["matching_status"] = (
+                    "NO_NAME_MATCH"
+                    if not candidates
+                    else "AMBIGUOUS_MATCH"
+                )
+
+                unmatched.append(record)
+
+    unmatched_portal = [
+        portal
+        for portal in portal_records
+        if portal["portal_row"]
+        not in used_portal_rows
+    ]
+
+    return matched, unmatched, unmatched_portal
+
+
+# ==========================================
+# 11. SAVE CSV FILES
+# ==========================================
+
+def save_csv(path, records, fieldnames):
+
+    with open(
+        path,
+        "w",
+        encoding="utf-8-sig",
+        newline=""
+    ) as file:
+
+        writer = csv.DictWriter(
+            file,
+            fieldnames=fieldnames,
+            extrasaction="ignore"
+        )
+
+        writer.writeheader()
+
+        writer.writerows(records)
+
+
+# ==========================================
+# 12. PROCESS ONE DISTRICT
+# ==========================================
+
+def process_district(district, config):
+
+    print("\n" + "=" * 65)
+
+    print(f"PROCESSING: {district.upper()}")
+
+    print("=" * 65)
+
+    raw_path = (
+        RAW_DIR / district / config["raw"]
+    )
+
+    export_path = (
+        EXPORT_DIR / config["export"]
+    )
+
+    raw_records = read_raw_data(raw_path)
+
+    portal_records = read_portal_data(export_path)
+
+    print("Raw hospitals:", len(raw_records))
+
+    print("Portal hospitals:", len(portal_records))
+
+    # Validate input counts.
+
+    if len(raw_records) != config["raw_count"]:
+
+        raise ValueError(
+            "Unexpected raw hospital count"
+        )
+
+    if len(portal_records) != config["export_count"]:
+
+        raise ValueError(
+            "Unexpected portal hospital count"
+        )
+
+    ids = [
+        clean_text(r.get("hospital_id"))
+        for r in raw_records
+    ]
+
+    if not all(ids) or len(ids) != len(set(ids)):
+
+        raise ValueError(
+            "Missing or duplicate hospital IDs"
+        )
+
+    if any(
+        normalize_district(r["district"]) != district
+        for r in raw_records + portal_records
+    ):
+
+        raise ValueError(
+            "Unexpected district in input records"
+        )
+
+    matched, unmatched, unmatched_portal = (
+        match_hospitals(
+            raw_records,
+            portal_records
+        )
+    )
+
+    location_review = [
+        record
+        for record in matched
+        if record["location_flags"]
+    ]
+
+    # Validate record accounting.
+
+    assert (
+        len(matched) + len(unmatched)
+        == len(raw_records)
+    )
+
+    assert (
+        len(matched) + len(unmatched_portal)
+        == len(portal_records)
+    )
+
+    output_dir = MATCHED_DIR / district
+
+    output_dir.mkdir(
+        parents=True,
+        exist_ok=True
+    )
+
+    raw_columns = list(raw_records[0].keys())
+
+    matched_columns = raw_columns + [
+        "portal_hospital_name",
+        "portal_city",
+        "portal_address",
+        "portal_contact_number",
+        "portal_row",
+        "matching_method",
+        "candidate_city",
+        "location_flags",
+        "location_status"
+    ]
+
+    save_csv(
+        output_dir / "matched_hospitals.csv",
+        matched,
+        matched_columns
+    )
+
+    save_csv(
+        output_dir / "unmatched_hospitals.csv",
+        unmatched,
+        raw_columns + [
+            "candidate_count",
+            "candidate_portal_rows",
+            "matching_status"
+        ]
+    )
+
+    save_csv(
+        output_dir / "unmatched_portal_hospitals.csv",
+        unmatched_portal,
+        EXPORT_COLUMNS + ["portal_row"]
+    )
+
+    save_csv(
+        output_dir / "location_review.csv",
+        location_review,
+        matched_columns
+    )
+
+    report = {
+        "district": district,
+        "raw_hospitals": len(raw_records),
+        "portal_hospitals": len(portal_records),
+        "matched_hospitals": len(matched),
+        "unmatched_raw_hospitals": len(unmatched),
+        "unmatched_portal_hospitals": len(
+            unmatched_portal
+        ),
+        "location_review_required": len(
+            location_review
+        ),
+        "matching_percentage": round(
+            len(matched) / len(raw_records) * 100,
+            2
+        ),
+        "matching_methods": dict(
+            Counter(
+                r["matching_method"]
+                for r in matched
+            )
+        )
+    }
+
+    with open(
+        output_dir / "matching_report.json",
+        "w",
+        encoding="utf-8"
+    ) as file:
+
+        json.dump(
+            report,
+            file,
+            indent=4
+        )
+
+    for key, value in report.items():
+
+        print(f"{key}: {value}")
+
+    print("\nUnmatched portal hospital names:")
+
+    for record in unmatched_portal:
+
+        print("-", record["hospital_name"])
+
+    print("\nOutput folder:", output_dir)
+
+    return report
+
+
+# ==========================================
+# 13. MAIN EXECUTION
+# ==========================================
+
+def main():
+
+    reports = []
+
+    for district, config in DISTRICTS.items():
+
+        report = process_district(
+            district,
+            config
+        )
+
+        reports.append(report)
+
+    print("\n" + "=" * 65)
+
+    print("CUROPLUS HOSPITAL MATCHING SUMMARY")
+
+    print("=" * 65)
+
+    fields = [
+        "raw_hospitals",
+        "portal_hospitals",
+        "matched_hospitals",
+        "unmatched_raw_hospitals",
+        "unmatched_portal_hospitals",
+        "location_review_required"
+    ]
+
+    for field in fields:
+
+        total = sum(
+            report[field]
+            for report in reports
+        )
+
+        print(f"{field}: {total}")
+
+    print("\nHospital matching completed.")
+
+    print("Original raw files remain unchanged.")
+
+
+if __name__ == "__main__":
+
+    main()

@@ -1,0 +1,41 @@
+{
+    "matching_version": "V4",
+    "district": "kadapa",
+    "raw_input_file": "D:\\RURAL_PROJECT_FINAL\\data\\raw\\kadapa\\raw_hospitals.csv",
+    "portal_export_file": "D:\\RURAL_PROJECT_FINAL\\data\\portal_exports\\kadapa.xlsx",
+    "snapshot_status": "COMPLETE_FILE",
+    "raw_hospitals": 100,
+    "portal_hospitals": 100,
+    "matched_hospitals": 99,
+    "unmatched_raw_hospitals": 1,
+    "unmatched_portal_hospitals": 1,
+    "location_review_required": 53,
+    "missing_contact_records": 2,
+    "matching_percentage": 99.0,
+    "matching_methods": {
+        "UNIQUE_NAME_DISTRICT": 98,
+        "NAME_DISTRICT_EXACT_ADDRESS": 1
+    },
+    "duplicate_review_records": 0,
+    "duplicate_candidate_pairs": 0,
+    "strong_duplicate_candidate_records": 0,
+    "possible_duplicate_records": 0,
+    "repeated_name_review_records": 0,
+    "no_duplicate_detected_records": 99,
+    "duplicate_status_counts": {
+        "NO_DUPLICATE_DETECTED": 99
+    },
+    "location_flag_counts": {
+        "CITY_CONFLICT": 35,
+        "MISSING_ADDRESS": 5,
+        "ADDRESS_NOT_CONFIRMED": 13,
+        "GOVERNMENT_TOWN_REVIEW": 10
+    },
+    "duplicate_candidate_details": [],
+    "unmatched_raw_hospital_ids": [
+        "EHS5803"
+    ],
+    "automatically_merged_hospitals": 0,
+    "deleted_hospital_records": 0,
+    "validation_status": "PASSED"
+}

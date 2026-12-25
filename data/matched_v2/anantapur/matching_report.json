@@ -1,0 +1,104 @@
+{
+    "matching_version": "V4",
+    "district": "anantapur",
+    "raw_input_file": "D:\\RURAL_PROJECT_FINAL\\data\\raw\\anantapur\\raw_hospitals.csv",
+    "portal_export_file": "D:\\RURAL_PROJECT_FINAL\\data\\portal_exports\\anantapur.xlsx",
+    "snapshot_status": "COMPLETE_FILE",
+    "raw_hospitals": 94,
+    "portal_hospitals": 94,
+    "matched_hospitals": 90,
+    "unmatched_raw_hospitals": 4,
+    "unmatched_portal_hospitals": 4,
+    "location_review_required": 16,
+    "missing_contact_records": 4,
+    "matching_percentage": 95.74,
+    "matching_methods": {
+        "UNIQUE_NAME_DISTRICT": 86,
+        "NAME_DISTRICT_EXACT_ADDRESS": 3,
+        "NAME_DISTRICT_PARTIAL_ADDRESS": 1
+    },
+    "duplicate_review_records": 4,
+    "duplicate_candidate_pairs": 2,
+    "strong_duplicate_candidate_records": 2,
+    "possible_duplicate_records": 2,
+    "repeated_name_review_records": 0,
+    "no_duplicate_detected_records": 86,
+    "duplicate_status_counts": {
+        "NO_DUPLICATE_DETECTED": 86,
+        "POSSIBLE_DUPLICATE": 2,
+        "STRONG_DUPLICATE_CANDIDATE": 2
+    },
+    "location_flag_counts": {
+        "GOVERNMENT_TOWN_REVIEW": 9,
+        "CITY_CONFLICT": 5,
+        "MISSING_ADDRESS": 6,
+        "ADDRESS_NOT_CONFIRMED": 8
+    },
+    "duplicate_candidate_details": [
+        {
+            "hospital_id": "EHS2470",
+            "hospital_name": "AASHA HOSPITAL",
+            "duplicate_status": "POSSIBLE_DUPLICATE",
+            "candidate_ids": [
+                "EHS77"
+            ],
+            "review_flags": [
+                "ADDRESS_MATCH_NOT_CONFIRMED",
+                "ESTABLISHED_YEAR_COMPARISON_INCOMPLETE",
+                "REPEATED_HOSPITAL_NAME",
+                "SAME_CONTACT_NUMBER"
+            ]
+        },
+        {
+            "hospital_id": "EHS77",
+            "hospital_name": "AASHA HOSPITAL",
+            "duplicate_status": "POSSIBLE_DUPLICATE",
+            "candidate_ids": [
+                "EHS2470"
+            ],
+            "review_flags": [
+                "ADDRESS_MATCH_NOT_CONFIRMED",
+                "ESTABLISHED_YEAR_COMPARISON_INCOMPLETE",
+                "REPEATED_HOSPITAL_NAME",
+                "SAME_CONTACT_NUMBER"
+            ]
+        },
+        {
+            "hospital_id": "EHS918",
+            "hospital_name": "SREENIVASA MULTI SPECIALITY HOSPITAL",
+            "duplicate_status": "STRONG_DUPLICATE_CANDIDATE",
+            "candidate_ids": [
+                "EHS9456"
+            ],
+            "review_flags": [
+                "REPEATED_HOSPITAL_NAME",
+                "SAME_CONTACT_NUMBER",
+                "SAME_ESTABLISHED_YEAR",
+                "SIMILAR_ADDRESS"
+            ]
+        },
+        {
+            "hospital_id": "EHS9456",
+            "hospital_name": "SREENIVASA MULTI SPECIALITY HOSPITAL",
+            "duplicate_status": "STRONG_DUPLICATE_CANDIDATE",
+            "candidate_ids": [
+                "EHS918"
+            ],
+            "review_flags": [
+                "REPEATED_HOSPITAL_NAME",
+                "SAME_CONTACT_NUMBER",
+                "SAME_ESTABLISHED_YEAR",
+                "SIMILAR_ADDRESS"
+            ]
+        }
+    ],
+    "unmatched_raw_hospital_ids": [
+        "EHS110889",
+        "EHS4270",
+        "EHS1759",
+        "EHS955"
+    ],
+    "automatically_merged_hospitals": 0,
+    "deleted_hospital_records": 0,
+    "validation_status": "PASSED"
+}

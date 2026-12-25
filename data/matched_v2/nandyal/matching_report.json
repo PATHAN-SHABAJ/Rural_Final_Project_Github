@@ -1,0 +1,76 @@
+{
+    "matching_version": "V4",
+    "district": "nandyal",
+    "raw_input_file": "D:\\RURAL_PROJECT_FINAL\\data\\raw\\nandyal\\raw_hospitals.csv",
+    "portal_export_file": "D:\\RURAL_PROJECT_FINAL\\data\\portal_exports\\nandyal.xlsx",
+    "snapshot_status": "COMPLETE_FILE",
+    "raw_hospitals": 63,
+    "portal_hospitals": 63,
+    "matched_hospitals": 61,
+    "unmatched_raw_hospitals": 2,
+    "unmatched_portal_hospitals": 2,
+    "location_review_required": 34,
+    "missing_contact_records": 0,
+    "matching_percentage": 96.83,
+    "matching_methods": {
+        "NAME_DISTRICT_EXACT_ADDRESS": 2,
+        "UNIQUE_NAME_DISTRICT": 59
+    },
+    "duplicate_review_records": 2,
+    "duplicate_candidate_pairs": 1,
+    "strong_duplicate_candidate_records": 0,
+    "possible_duplicate_records": 2,
+    "repeated_name_review_records": 0,
+    "no_duplicate_detected_records": 59,
+    "duplicate_status_counts": {
+        "POSSIBLE_DUPLICATE": 2,
+        "NO_DUPLICATE_DETECTED": 59
+    },
+    "location_flag_counts": {
+        "CITY_CONFLICT": 7,
+        "DISTRICT_CITY_REVIEW": 19,
+        "MISSING_ADDRESS": 6,
+        "ADDRESS_NOT_CONFIRMED": 11,
+        "GOVERNMENT_TOWN_REVIEW": 16,
+        "MISSING_CITY": 1
+    },
+    "duplicate_candidate_details": [
+        {
+            "hospital_id": "EHS100990",
+            "hospital_name": "NAYANA EYE CARE AND DENTAL RESEARCH CENTRE",
+            "duplicate_status": "POSSIBLE_DUPLICATE",
+            "candidate_ids": [
+                "EHS4274"
+            ],
+            "review_flags": [
+                "ADDRESS_MATCH_NOT_CONFIRMED",
+                "DIFFERENT_PORTAL_CITY",
+                "ESTABLISHED_YEAR_COMPARISON_INCOMPLETE",
+                "REPEATED_HOSPITAL_NAME",
+                "SAME_CONTACT_NUMBER"
+            ]
+        },
+        {
+            "hospital_id": "EHS4274",
+            "hospital_name": "NAYANA EYE CARE AND DENTAL RESEARCH CENTRE",
+            "duplicate_status": "POSSIBLE_DUPLICATE",
+            "candidate_ids": [
+                "EHS100990"
+            ],
+            "review_flags": [
+                "ADDRESS_MATCH_NOT_CONFIRMED",
+                "DIFFERENT_PORTAL_CITY",
+                "ESTABLISHED_YEAR_COMPARISON_INCOMPLETE",
+                "REPEATED_HOSPITAL_NAME",
+                "SAME_CONTACT_NUMBER"
+            ]
+        }
+    ],
+    "unmatched_raw_hospital_ids": [
+        "EHS10860",
+        "EHS878"
+    ],
+    "automatically_merged_hospitals": 0,
+    "deleted_hospital_records": 0,
+    "validation_status": "PASSED"
+}

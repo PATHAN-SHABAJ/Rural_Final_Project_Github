@@ -1,0 +1,128 @@
+{
+    "matching_version": "V4",
+    "district": "kurnool",
+    "raw_input_file": "D:\\RURAL_PROJECT_FINAL\\data\\raw\\kurnool\\partial_raw_hospitals.csv",
+    "portal_export_file": "D:\\RURAL_PROJECT_FINAL\\data\\portal_exports\\kurnool.csv",
+    "snapshot_status": "PARTIAL_FILE",
+    "raw_hospitals": 111,
+    "portal_hospitals": 112,
+    "matched_hospitals": 111,
+    "unmatched_raw_hospitals": 0,
+    "unmatched_portal_hospitals": 1,
+    "location_review_required": 19,
+    "missing_contact_records": 2,
+    "matching_percentage": 100.0,
+    "matching_methods": {
+        "UNIQUE_NAME_DISTRICT": 105,
+        "NAME_DISTRICT_EXACT_ADDRESS": 4,
+        "NAME_DISTRICT_PARTIAL_ADDRESS": 2
+    },
+    "duplicate_review_records": 6,
+    "duplicate_candidate_pairs": 3,
+    "strong_duplicate_candidate_records": 2,
+    "possible_duplicate_records": 0,
+    "repeated_name_review_records": 4,
+    "no_duplicate_detected_records": 105,
+    "duplicate_status_counts": {
+        "NO_DUPLICATE_DETECTED": 105,
+        "REPEATED_NAME_REVIEW": 4,
+        "STRONG_DUPLICATE_CANDIDATE": 2
+    },
+    "location_flag_counts": {
+        "GOVERNMENT_TOWN_REVIEW": 11,
+        "CITY_CONFLICT": 4,
+        "MISSING_ADDRESS": 4,
+        "ADDRESS_NOT_CONFIRMED": 7,
+        "DISTRICT_CITY_REVIEW": 1
+    },
+    "duplicate_candidate_details": [
+        {
+            "hospital_id": "EHS106917",
+            "hospital_name": "SRI CHAKRA HOSPITAL",
+            "duplicate_status": "REPEATED_NAME_REVIEW",
+            "candidate_ids": [
+                "EHS821"
+            ],
+            "review_flags": [
+                "ADDRESS_MATCH_NOT_CONFIRMED",
+                "DIFFERENT_CONTACT_NUMBER",
+                "DIFFERENT_ESTABLISHED_YEAR",
+                "REPEATED_HOSPITAL_NAME"
+            ]
+        },
+        {
+            "hospital_id": "EHS821",
+            "hospital_name": "SRI CHAKRA HOSPITAL",
+            "duplicate_status": "REPEATED_NAME_REVIEW",
+            "candidate_ids": [
+                "EHS106917"
+            ],
+            "review_flags": [
+                "ADDRESS_MATCH_NOT_CONFIRMED",
+                "DIFFERENT_CONTACT_NUMBER",
+                "DIFFERENT_ESTABLISHED_YEAR",
+                "REPEATED_HOSPITAL_NAME"
+            ]
+        },
+        {
+            "hospital_id": "EHS1767",
+            "hospital_name": "GOWRI GOPAL HOSPITAL",
+            "duplicate_status": "REPEATED_NAME_REVIEW",
+            "candidate_ids": [
+                "EHS48"
+            ],
+            "review_flags": [
+                "ADDRESS_MATCH_NOT_CONFIRMED",
+                "DIFFERENT_CONTACT_NUMBER",
+                "ESTABLISHED_YEAR_COMPARISON_INCOMPLETE",
+                "REPEATED_HOSPITAL_NAME"
+            ]
+        },
+        {
+            "hospital_id": "EHS48",
+            "hospital_name": "GOWRI GOPAL HOSPITAL",
+            "duplicate_status": "REPEATED_NAME_REVIEW",
+            "candidate_ids": [
+                "EHS1767"
+            ],
+            "review_flags": [
+                "ADDRESS_MATCH_NOT_CONFIRMED",
+                "DIFFERENT_CONTACT_NUMBER",
+                "ESTABLISHED_YEAR_COMPARISON_INCOMPLETE",
+                "REPEATED_HOSPITAL_NAME"
+            ]
+        },
+        {
+            "hospital_id": "EHS663323",
+            "hospital_name": "NAMRATHA HOSPITAL",
+            "duplicate_status": "STRONG_DUPLICATE_CANDIDATE",
+            "candidate_ids": [
+                "EHS5765"
+            ],
+            "review_flags": [
+                "REPEATED_HOSPITAL_NAME",
+                "SAME_CONTACT_NUMBER",
+                "SAME_ESTABLISHED_YEAR",
+                "SAME_NORMALIZED_ADDRESS"
+            ]
+        },
+        {
+            "hospital_id": "EHS5765",
+            "hospital_name": "NAMRATHA HOSPITAL",
+            "duplicate_status": "STRONG_DUPLICATE_CANDIDATE",
+            "candidate_ids": [
+                "EHS663323"
+            ],
+            "review_flags": [
+                "REPEATED_HOSPITAL_NAME",
+                "SAME_CONTACT_NUMBER",
+                "SAME_ESTABLISHED_YEAR",
+                "SAME_NORMALIZED_ADDRESS"
+            ]
+        }
+    ],
+    "unmatched_raw_hospital_ids": [],
+    "automatically_merged_hospitals": 0,
+    "deleted_hospital_records": 0,
+    "validation_status": "PASSED"
+}

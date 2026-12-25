@@ -1,0 +1,123 @@
+﻿hospital_id,hospital_name,city,district,full_address,source_url,verification_status,notes
+EHS2146,"CHC,PATHIKONDA",Pathikonda,Kurnool,"9GR6+3H7, Main Road, Pattikonda, Kurnool, Andhra Pradesh 518380",https://www.mappls.com/tqu2gr,PENDING_VERIFICATION,Previous provisional city correction restored
+EHS5651,CHC-VELDURTHY,Veldurthy,Kurnool,"13-169/1, Veldurthi Main Road, Veldurthi, Kurnool, Andhra Pradesh 518216",,PENDING_VERIFICATION,Direct source URL not supplied.
+EHS5654,CHC-ALUR,Alur,Kurnool,"96VG+9X5, Alur, Kurnool, Andhra Pradesh 518395",https://www.kyorit.com/clinic/chc-alur-kurnool,PENDING_VERIFICATION,
+EHS5692,Area Hospital-Yemmiganur,Yemmiganur,Kurnool,"QFCH+5CX, Indira Nagar, Yemmiganur, Andhra Pradesh 518360",https://www.practo.com/kurnool/hospital/area-hospital-yemmiganur-kambadahal,PENDING_VERIFICATION,
+EHS1104,CHC NANDIKOTKUR,Nandikotkur,Nandyal,"R7V5+WRX, Near Maruthi Nagar, Nandikotkur, Andhra Pradesh 518401",https://www.mappls.com/pi4qp6,PENDING_VERIFICATION,Confirm facility identity and address.
+EHS2147,"CHC,ALLAGADDA",Allagadda,Nandyal,"4GM7+7MW, Main Bazar, Allagadda, Andhra Pradesh 518543",https://www.mappls.com/uzvqvh,PENDING_VERIFICATION,Historical district conflict.
+EHS2148,"CHC,KOILKUNTLA",Koilkuntla,Nandyal,"68J9+WCX, Gandhi Center, SH 27, Koilkuntla, Andhra Pradesh 518134",,PENDING_VERIFICATION,Direct source URL not supplied.
+EHS5652,CHC-PANYAM,Panyam,Nandyal,"Panyam, Nandyal, Andhra Pradesh 518112",https://www.google.com/search?kgmid=%2Fg%2F11ghtmncs6,PENDING_VERIFICATION,General location only.
+EHS5653,CHC-VELUGODU,Velugodu,Nandyal,"Velugodu, Andhra Pradesh 518533",https://www.kyorit.com/clinic/chc-velugodu-kurnool,PENDING_VERIFICATION,General location only; historical district conflict.
+EHS5706,CHC-YALLUR,Yallur,Nandyal,"8F36+R54, Yalluru, Andhra Pradesh 518573",,PENDING_VERIFICATION,Direct source URL not supplied.
+EHS2089,"AREA HOSPITAL, GUNTAKAL",Guntakal,Anantapur,"Potti Sreeramulu Road, Hanumesh Nagar / Tilak Nagar, Guntakal, Andhra Pradesh 515801",https://ananthapuramu.ap.gov.in/notice/area-hospital-guntakal-notification-for-recruitment-of-various-posts-on-contract-basis-by-way-of-walk-in-interview-method-to-work-in-vrdl-lab-at-area-hospital-guntakal-ananthapuramu-dist-noti/,PENDING_VERIFICATION,Official notice link; street address not independently checked.
+EHS2090,Area Hospital-Rayadurgam,Rayadurgam,Anantapur,"Rayadurgam, Anantapur, Andhra Pradesh",https://www.practo.com/anantapur/hospital/area-hospital-rayadurg-rayadurgam/about,PENDING_VERIFICATION,General location only.
+EHS2128,"AREA HOSPITAL, TADIPATRI",Tadipatri,Anantapur,"14/132, Hospital Palem, Kalavagadda Colony, Endla Kondaiah Street, Tadipatri, Andhra Pradesh 515411",,PENDING_VERIFICATION,Direct source URL not supplied.
+EHS2129,"CHC,KALYANDURG",Kalyandurg,Anantapur,"Anantapur Road / Ballari Road, Kalyandurg, Andhra Pradesh 515761",,PENDING_VERIFICATION,Conflicting district information; retain original district provisionally. No direct URL.
+EHS2175,"CHC,PAMIDI",Pamidi,Anantapur,"WHWR+62M, Nehru Nagar, Pamidi, Andhra Pradesh 515775",,PENDING_VERIFICATION,Direct source URL not supplied.
+EHS5689,CHC-SINGANAMALA,Singanamala,Anantapur,"RP39+888, Near KGBV School, Singanamala, Andhra Pradesh 515435",https://www.google.com/search?kgmid=%2Fg%2F11fcv4bmz7,PENDING_VERIFICATION,
+EHS108764,GSR HOSPITAL,Nandyal,Nandyal,"H.No. 25-684-3-7, Sanjeeva Nagar, Nandyal, Andhra Pradesh",https://www.justdial.com/Nandyal/Hospitals-in-Sanjeeva-Nagar/nct-10253670,PENDING_VERIFICATION,"Combined WJHS house number and directory locality; URL is category page, not direct listing. Confirm identity."
+EHS10951,AREA HOSPITAL - BANAGANAPALLI,Banaganapalli,Nandyal,"86CG+G94, Banaganapalli, Andhra Pradesh 518124",,PENDING_VERIFICATION,Proposed district transfer from Kurnool; no direct URL.
+EHS1331,SRI BALAJI SUPER SPECIALITY DENTAL HOSPITAL,Allagadda,Nandyal,"Near Nagulakatta, Old Bus Stand, TB Road, Allagadda, Andhra Pradesh 518543",https://www.google.com/search?kgmid=%2Fg%2F11fj48n4mm,PENDING_VERIFICATION,Proposed district transfer from Kurnool; original house number 9-7-9 not confirmed.
+EHS1726,SAIS DENTO CARE,Nandyal,Nandyal,"25/178, Opposite Hotel Dwaraka, Sanjeeva Nagar, Nandyal, Andhra Pradesh 518501",,PENDING_VERIFICATION,Proposed district transfer from Kurnool; no direct URL.
+EHS1700,SAHASRA DENTAL HOSPITAL,Kurnool,Kurnool,"40/353-C, Main Road, Gandhi Nagar, Kurnool, Andhra Pradesh 518001",https://www.google.com/search?kgmid=%2Fg%2F1pwfw060t,PENDING_VERIFICATION,Proposed district transfer from Nandyal.
+EHS2229,CROWN DENTAL HOSPITAL,Kurnool,Kurnool,"40/345, Main Road, Beside Manapuram Gold Loan, Gandhi Nagar, Kurnool, Andhra Pradesh 518001",https://www.justdial.com/Kurnool/Crown-Dental-Hospital-Beside-Manapuram-Gold-Loan-Gandhi-Nagar/9999P8518-8518-180531200055-Z4N8_BZDET,PENDING_VERIFICATION,Proposed district transfer from Nandyal; alternate door number 40-349; 40/345 matches WJHS.
+EHS2261,RADIANT DENTAL CLINIC,Kurnool,Kurnool,"NR Peta, Opposite Municipal Office, Kurnool, Andhra Pradesh",https://www.justdial.com/Kurnool/Radiant-Dental-Skin-and-Hair-Clinic-Opposite-Muncipal-Office-Nr-Peta/9999P8518-8518-220919130104-T5S1_BZDET,PENDING_VERIFICATION,Proposed district transfer from Nandyal; listing name differs; confirm identity and original house number 43-98.
+EHS5929,SRM DENTAL CLINIC,Kurnool,Kurnool,"Prakash Nagar, Beside Temple Arch, Above Kanaka Mahalakshmi Tiffin Hotel, Kurnool, Andhra Pradesh 518004",https://www.google.com/search?kgmid=%2Fg%2F11fzd12bq3,PENDING_VERIFICATION,Proposed district transfer from Nandyal; original house number 44/170 not confirmed.
+EHS10188,CHC-KONAKONDLA,Konakondla,,,,PENDING_VERIFICATION,Recovered previous provisional city correction
+EHS10189,CHC-URAVAKONDA,Uravakonda,,,,PENDING_VERIFICATION,Recovered previous provisional city correction
+EHS125362,KISHORE ORTHO AND MULTISPECIALITY HOSPITAL,Kalyandurg,,,,PENDING_VERIFICATION,Recovered previous provisional city correction
+EHS126897,RURAL DEVELOPMENT TRUST KALYANDURG,Kalyandurg,,,,PENDING_VERIFICATION,Recovered previous provisional city correction
+EHS1595,CARE DENTAL CLINIC,Tadipatri,,,,PENDING_VERIFICATION,Recovered previous provisional city correction
+EHS1720,NARAYANA DENTAL CLINIC,Tadipatri,,,,PENDING_VERIFICATION,Recovered previous provisional city correction
+EHS2086,"CHC , KANEKAL",Kanekal,,,,PENDING_VERIFICATION,Recovered previous provisional city correction
+EHS2198,PRAKASHSPECIALITYDENTALCLINIC,Guntakal,,,,PENDING_VERIFICATION,Recovered previous provisional city correction
+EHS2233,HANSHITHA SKIN AND DENTAL CLINIC,Tadipatri,,,,PENDING_VERIFICATION,Recovered previous provisional city correction
+EHS9331,ARJUN DENTAL CLINIC,Gooty,,,,PENDING_VERIFICATION,Recovered previous provisional city correction
+EHS96895,SREE AMARAVATHI MULTI SPECIALITY HOSPITAL,Anantapur,,,,PENDING_VERIFICATION,Recovered previous provisional city correction
+EHS10859,PHC HALAHARVI A,Halaharvi,,,,PENDING_VERIFICATION,Recovered previous provisional city correction
+EHS10886,PHC-NANNUR,Nannur,,,,PENDING_VERIFICATION,Recovered previous provisional city correction
+EHS11319,PHC LADDAGIRI,Laddagiri,,,,PENDING_VERIFICATION,Recovered previous provisional city correction
+EHS11321,PHC POLAKAL,Polakal,,,,PENDING_VERIFICATION,Recovered previous provisional city correction
+EHS117755,SRI RAMA HOSPITAL,Pathikonda,,,,PENDING_VERIFICATION,Recovered previous provisional city correction
+EHS2003,DESAI DENTAL CLINIC,Adoni,,,,PENDING_VERIFICATION,Recovered previous provisional city correction
+EHS318,GOVERNMENT GENERAL HOSPITAL - ADONI,Adoni,,,,PENDING_VERIFICATION,Recovered previous provisional city correction
+EHS5655,CHC- KODUMUR,Kodumur,,,,PENDING_VERIFICATION,Recovered previous provisional city correction
+EHS5893,SHIVA DENTAL CLINIC,Adoni,,,,PENDING_VERIFICATION,Recovered previous provisional city correction
+EHS4274,NAYANA EYE CARE AND DENTAL RESEARCH CENTRE,Nandyal,,,,PENDING_VERIFICATION,Recovered previous provisional city correction
+EHS1037,DR SUDHAKARS DENTAL WORLD,Nandyal,,,,PENDING_VERIFICATION,Recovered previous provisional city correction
+EHS11304,PHC TANGUTUR,Tangutur,,,,PENDING_VERIFICATION,Recovered previous provisional city correction
+EHS11305,PHC NOSSAM,Nossam,,,,PENDING_VERIFICATION,Recovered previous provisional city correction
+EHS11311,PHC JALADURGAM,Jaladurgam,,,,PENDING_VERIFICATION,Recovered previous provisional city correction
+EHS11312,PHC KOTHABURJU,Kothaburju,,,,PENDING_VERIFICATION,Recovered previous provisional city correction
+EHS11316,PHC REVANUR,Revanur,,,,PENDING_VERIFICATION,Recovered previous provisional city correction
+EHS11318,PHC VELPANUR,Velpanur,,,,PENDING_VERIFICATION,Recovered previous provisional city correction
+EHS11320,PHC MAYALURU,Mayaluru,,,,PENDING_VERIFICATION,Recovered previous provisional city correction
+EHS127318,ZOHA HOSPITAL,Atmakur,,,,PENDING_VERIFICATION,Recovered previous provisional city correction
+EHS1993,CHAITANYA DENTAL CLINIC,Nandyal,,,,PENDING_VERIFICATION,Recovered previous provisional city correction
+EHS2193,SMILE SUPER SPECIALITY DENTAL HOSPITAL,Nandyal,,,,PENDING_VERIFICATION,Recovered previous provisional city correction
+EHS2204,SRINIDHI DENTAL CLINIC,Dhone,,,,PENDING_VERIFICATION,Recovered previous provisional city correction
+EHS2253,JAYA SPECIALITY HOSPITA DENTAL WING,Nandyal,,,,PENDING_VERIFICATION,Recovered previous provisional city correction
+EHS295,SHANTIRAM MEDICAL COLLEGE  GENERAL HOSPITAL,Nandyal,,,,PENDING_VERIFICATION,Recovered previous provisional city correction
+EHS346,GOVERNMENT GENERAL HOSPITAL - NANDYAL,Nandyal,,,,PENDING_VERIFICATION,Recovered previous provisional city correction
+EHS541,MEDICARE HOSPITALS,Nandyal,,,,PENDING_VERIFICATION,Recovered previous provisional city correction
+EHS5585,SWAMI SUPER SPECIALITY NETRALAYAM,Nandyal,,,,PENDING_VERIFICATION,Recovered previous provisional city correction
+EHS5656,C.H.C.SUNNIPENTA,Sunnipenta,,,,PENDING_VERIFICATION,Recovered previous provisional city correction
+EHS5657,C.H.C.ATMAKUR,Atmakur,,,,PENDING_VERIFICATION,Recovered previous provisional city correction
+EHS5658,CHC- MIDTHUR,Midthur,,,,PENDING_VERIFICATION,Recovered previous provisional city correction
+EHS5677,CHC-DHONE,Dhone,,,,PENDING_VERIFICATION,Recovered previous provisional city correction
+EHS5733,MADHUMANI NURSING HOME,Nandyal,,,,PENDING_VERIFICATION,Recovered previous provisional city correction
+EHS5910,SUNSHINE DENTAL CARE,Nandyal,,,,PENDING_VERIFICATION,Recovered previous provisional city correction
+EHS1054,VIJAYA SUPER SPECAILITY DENTAL CLINIC,Proddatur,Kadapa,,https://wjhs.ap.gov.in/hospitalSearch.do?actionFlag=searchPage,PENDING_VERIFICATION,Proposed city based on raw municipality information.
+EHS114303,SREE SAI DENTAL CARE,Badvel,Kadapa,,https://wjhs.ap.gov.in/hospitalSearch.do?actionFlag=searchPage,PENDING_VERIFICATION,Proposed city based on raw municipality information.
+EHS114304,SUDIKSHA ORTHOPAEDIC AND DENTAL HOSPITAL,Kadapa,Kadapa,,https://www.magmainsurance.com/documents/d/magmainsurance/smart-network#page=4,PENDING_VERIFICATION,"External insurance directory matches door numbers 3/378 and 379, Raja Reddy Street, Kadapa. City corrected from Proddatur to Kadapa. Current operational status remains unverified."
+EHS15356,AARADHYA DENTAL CLINIC,Jammalamadugu,Kadapa,,https://wjhs.ap.gov.in/hospitalSearch.do?actionFlag=searchPage,PENDING_VERIFICATION,Proposed city based on raw municipality information.
+EHS1598,HARSHITHA DENTAL HOSPITAL AND RESEARCH CENTRE,Proddatur,Kadapa,,https://wjhs.ap.gov.in/hospitalSearch.do?actionFlag=searchPage,PENDING_VERIFICATION,Proposed city based on raw municipality information.
+EHS1757,SMILE CARE DENTAL CLINIC,Proddatur,Kadapa,,https://wjhs.ap.gov.in/hospitalSearch.do?actionFlag=searchPage,PENDING_VERIFICATION,Proposed city based on raw municipality information.
+EHS1773,ISMAIL MAHIR DENTAL CLINIC,Proddatur,Kadapa,,https://wjhs.ap.gov.in/hospitalSearch.do?actionFlag=searchPage,PENDING_VERIFICATION,Proposed city based on raw municipality information.
+EHS1971,SRIDEVI SMILE DENTAL CLINIC,Porumamilla,Kadapa,,https://wjhs.ap.gov.in/hospitalSearch.do?actionFlag=searchPage,PENDING_VERIFICATION,Proposed city based on raw municipality information.
+EHS2192,SRI RAGHAVI DENTAL CLINIC,Porumamilla,Kadapa,,https://wjhs.ap.gov.in/hospitalSearch.do?actionFlag=searchPage,PENDING_VERIFICATION,Proposed city based on raw municipality information.
+EHS2208,DEEKSHA DENTAL CLINIC,Proddatur,Kadapa,,https://wjhs.ap.gov.in/hospitalSearch.do?actionFlag=searchPage,PENDING_VERIFICATION,Proposed city based on raw municipality information.
+EHS2219,A.V.R DENTAL CLINIC,Pulivendula,Kadapa,,https://wjhs.ap.gov.in/hospitalSearch.do?actionFlag=searchPage,PENDING_VERIFICATION,Proposed city based on raw municipality information.
+EHS2224,SHIVASDENTALCAREANDIMPLANTCENTRE,Pulivendula,Kadapa,,https://wjhs.ap.gov.in/hospitalSearch.do?actionFlag=searchPage,PENDING_VERIFICATION,Proposed city based on raw municipality information.
+EHS2242,KUMAR DENTAL CLINIC,Proddatur,Kadapa,,https://wjhs.ap.gov.in/hospitalSearch.do?actionFlag=searchPage,PENDING_VERIFICATION,Proposed city based on raw municipality information.
+EHS2249,VIJAYA SUPER SPECIALITY DENTAL CLINIC,Proddatur,Kadapa,,https://wjhs.ap.gov.in/hospitalSearch.do?actionFlag=searchPage,PENDING_VERIFICATION,Proposed city based on raw municipality information.
+EHS5916,SRI PRAVALIKA DENTAL HOSPITAL,Mydukur,Kadapa,,https://wjhs.ap.gov.in/hospitalSearch.do?actionFlag=searchPage,PENDING_VERIFICATION,Proposed city based on raw municipality information.
+EHS99910,SRI KRISHNA DENTAL CARE,Badvel,Kadapa,,https://wjhs.ap.gov.in/hospitalSearch.do?actionFlag=searchPage,PENDING_VERIFICATION,Proposed city based on raw municipality information.
+EHS2149,"CHC,CHENNUR",Chennur,Kadapa,,https://gramawardsachivalayam.ap.gov.in/GSWS/downloads/DrYSRAarogyasri_hospitals1.pdf,PENDING_VERIFICATION,Proposed town based on government facility name.
+EHS2458,"CHC,PORUMAMILLA",Porumamilla,Kadapa,,https://gramawardsachivalayam.ap.gov.in/GSWS/downloads/DrYSRAarogyasri_hospitals1.pdf,PENDING_VERIFICATION,Proposed town based on government facility name.
+EHS2459,Area Hospital - Jammalamadugu,Jammalamadugu,Kadapa,,https://gramawardsachivalayam.ap.gov.in/GSWS/downloads/DrYSRAarogyasri_hospitals1.pdf,PENDING_VERIFICATION,Proposed town based on government facility name.
+EHS5638,CHC-MYDUKUR,Mydukur,Kadapa,,https://gramawardsachivalayam.ap.gov.in/GSWS/downloads/DrYSRAarogyasri_hospitals1.pdf,PENDING_VERIFICATION,Proposed town based on government facility name.
+EHS5640,CHC-SIDHOUT,Sidhout,Kadapa,,https://gramawardsachivalayam.ap.gov.in/GSWS/downloads/DrYSRAarogyasri_hospitals1.pdf,PENDING_VERIFICATION,Proposed town based on government facility name.
+EHS5641,CHC-VEMPALLI,Vempalli,Kadapa,,https://gramawardsachivalayam.ap.gov.in/GSWS/downloads/DrYSRAarogyasri_hospitals1.pdf,PENDING_VERIFICATION,Proposed town based on government facility name.
+EHS5643,CHC-BADVEL,Badvel,Kadapa,,https://gramawardsachivalayam.ap.gov.in/GSWS/downloads/DrYSRAarogyasri_hospitals1.pdf,PENDING_VERIFICATION,Proposed town based on government facility name.
+EHS5673,CHC-KAMALAPURAM,Kamalapuram,Kadapa,,https://gramawardsachivalayam.ap.gov.in/GSWS/downloads/DrYSRAarogyasri_hospitals1.pdf,PENDING_VERIFICATION,Proposed town based on government facility name.
+EHS455,GOVERNMENT GENERAL HOSPITAL - PULIVENDULA,Pulivendula,Kadapa,,https://wjhs.ap.gov.in/hospitalSearch.do?actionFlag=searchPage,PENDING_VERIFICATION,Proposed city based on government hospital name.
+EHS456,DISTRICT HOSPITAL - PRODDUTUR,Proddatur,Kadapa,,https://wjhs.ap.gov.in/hospitalSearch.do?actionFlag=searchPage,PENDING_VERIFICATION,Proposed city based on government hospital name.
+EHS1131,"KVR MULTISPECIALITY HOSPITAL,PRODDATUR",Proddatur,Kadapa,,https://www.thecompanycheck.com/org/kvr-multi-speciality-hospital/a7d8af7936,PENDING_VERIFICATION,City correction supported by external listing. Hospital identity and current location remain pending final verification.
+EHS100175,JYOTHI HOSPITAL,Pulivendula,Kadapa,,https://www.hospitaldoor.in/f/hfr-IN2810017887,PENDING_VERIFICATION,City correction supported by external listing. Hospital identity and current location remain pending final verification.
+EHS100250,SAI SRI HOSPITALS,Proddatur,Kadapa,,https://www.iitg.ac.in/medical/GMISagree2026.pdf,PENDING_VERIFICATION,City correction supported by external listing. Hospital identity and current location remain pending final verification.
+EHS105892,CSI CAMPBELL HOSPITAL,Jammalamadugu,Kadapa,,https://csicampbell.org/contact-csi-campbell-hospital/,PENDING_VERIFICATION,City correction supported by external listing. Hospital identity and current location remain pending final verification.
+EHS108793,DR RAMESH MULTISPECIALITY HOSPITAL,Jammalamadugu,Kadapa,,https://hospitaldoor.in/f/hfr-IN2810017701,PENDING_VERIFICATION,City correction supported by external listing. Hospital identity and current location remain pending final verification.
+EHS118368,HEALTH CURE AND CARE HOSPITAL,Mydukur,Kadapa,,https://pmjayhospitals.com/hospital/health-cure-and-care-hospital/,PENDING_VERIFICATION,City correction supported by external listing. Hospital identity and current location remain pending final verification.
+EHS1311,CHANDUS DENTAL CARE,Kadapa,Kadapa,,https://latrexa.com/specialty-directory/dental/kadapa,PENDING_VERIFICATION,City correction supported by external listing. Hospital identity and current location remain pending final verification.
+EHS1697,DINESH MEDICAL CENTRE a unit of Carmel Health Care LLP,Pulivendula,Kadapa,,https://kadapa.ap.gov.in/public-utility/dinesh-medical-center/,PENDING_VERIFICATION,City correction supported by external listing. Hospital identity and current location remain pending final verification.
+EHS2472,SAISREEMULTISPECIALITYHOSPITAL,Proddatur,Kadapa,,https://kadapa.ap.gov.in/public-utility/sai-sree-multi-speciality-hospital/,PENDING_VERIFICATION,City correction supported by external listing. Hospital identity and current location remain pending final verification.
+EHS252,RIMS GENERAL HOSPITAL,Kadapa,Kadapa,,https://kadapa.ap.gov.in/public-utility-category/hospitals/page/8/,PENDING_VERIFICATION,City correction supported by external listing. Hospital identity and current location remain pending final verification.
+EHS536,HIMALAYA MULTI SPECIALITY HOSPITAL,Kadapa,Kadapa,,https://kadapa.ap.gov.in/public-utility/himalaya-multi-speciality-hospital/,PENDING_VERIFICATION,City correction supported by external listing. Hospital identity and current location remain pending final verification.
+EHS5731,PRIYABHAVANA HOSPITALS PRIVATE LIMITED,Proddatur,Kadapa,,https://kadapa.ap.gov.in/public-utility/priya-bhavana-hospitals/,PENDING_VERIFICATION,City correction supported by external listing. Hospital identity and current location remain pending final verification.
+EHS5732,SUNRISE HOSPITAL,Kadapa,Kadapa,,https://dme.ap.nic.in/leftmenu_pages/ma_menu/ma/Recognizedhosolist.pdf,PENDING_VERIFICATION,City correction supported by external listing. Hospital identity and current location remain pending final verification.
+EHS5744,SHREE MADAN MULTI SPECIALITY HOSPITAL,Proddatur,Kadapa,,https://www.bharatibiz.com/en/shree-madan-multi-speciality-hospital-085642-43455,PENDING_VERIFICATION,City correction supported by external listing. Hospital identity and current location remain pending final verification.
+EHS5770,ABHILASH NETRA VYDYA SALA,Proddatur,Kadapa,,https://kadapa.ap.gov.in/public-utility-category/hospitals/,PENDING_VERIFICATION,City correction supported by external listing. Hospital identity and current location remain pending final verification.
+EHS5814,NEPHROPLUS(RIMS Cuddapa),Kadapa,Kadapa,,https://nephroplus.com/our-clinics/andhra-pradesh/dialysis-clinic-in-kadapa-ppp,PENDING_VERIFICATION,City correction supported by external listing. Hospital identity and current location remain pending final verification.
+EHS585,BHARATHI HOSPITAL,Kadapa,Kadapa,,https://kadapa.ap.gov.in/public-utility/bharathi-hospital/,PENDING_VERIFICATION,City correction supported by external listing. Hospital identity and current location remain pending final verification.
+EHS772,TIRUMALA HOSPITALS,Kadapa,Kadapa,,https://www.tirumalahospitalskdp.com/about-us,PENDING_VERIFICATION,City correction supported by external listing. Hospital identity and current location remain pending final verification.
+EHS815675,SREE RAJA RAGHAVENDRA MULTISPECIALITY HOSPITAL,Pulivendula,Kadapa,,https://www.bharatibiz.com/en/raja-raghavendra-multispeciality-094402-18944,PENDING_VERIFICATION,City correction supported by external listing. Hospital identity and current location remain pending final verification.
+EHS825135,LATHA POLYNURSING HOME AND MULTI SPECIALITY HOSPITAL,Proddatur,Kadapa,,https://kadapa.ap.gov.in/public-utility/latha-poly-nursing-home-multi-speciality-hospital/,PENDING_VERIFICATION,City correction supported by external listing. Hospital identity and current location remain pending final verification.
+EHS915,B G R HOSPITAL,Proddatur,Kadapa,,https://kadapa.ap.gov.in/public-utility/b-g-r-hospital/,PENDING_VERIFICATION,City correction supported by external listing. Hospital identity and current location remain pending final verification.
+EHS961,SWARUP EYE HOSPITAL AND LASER CENTER,Proddatur,Kadapa,,https://swarupeyehospital.com/,PENDING_VERIFICATION,City correction supported by external listing. Hospital identity and current location remain pending final verification.
+EHS96894,NANDIKA HOSPITAL,Pulivendula,Kadapa,,https://www.zurichkotak.com/network-locator/cashless-hospitals/pulivendula/nandika-hospital,PENDING_VERIFICATION,City correction supported by external listing. Hospital identity and current location remain pending final verification.
+EHS96928,TEJA HOSPITAL,Proddatur,Kadapa,,https://shuats.org/webwapp/pdf/IFFCO-TOKIO-Network-List-24.02.2026-final-26.pdf,PENDING_VERIFICATION,City correction supported by external listing. Hospital identity and current location remain pending final verification.
+EHS97070,PADMAVATHI HOSPITAL,Badvel,Kadapa,,https://kadapa.ap.gov.in/public-utility/padmavathi-hospital/,PENDING_VERIFICATION,City correction supported by external listing. Hospital identity and current location remain pending final verification.
+EHS97090,RAVI NETRALAYAM,Proddatur,Kadapa,,https://kadapa.ap.gov.in/public-utility/ravi-netralayam/,PENDING_VERIFICATION,City correction supported by external listing. Hospital identity and current location remain pending final verification.
+EHS97101,VIJAYA EYE HOSPITAL,Proddatur,Kadapa,,https://kadapa.ap.gov.in/public-utility/vijaya-eye-hospital/,PENDING_VERIFICATION,City correction supported by external listing. Hospital identity and current location remain pending final verification.
+EHS1169,RAVI HOSPITAL,Vijayawada,NTR,,https://dme.ap.nic.in/leftmenu_pages/ma_menu/ma/Recognizedhosolist.pdf,PENDING_VERIFICATION,Address matches Ravi Hospital in Vijayawada. Proposed district is NTR. District reference: https://ntr.ap.gov.in/about-district/. Do not treat as confirmed Kadapa location.

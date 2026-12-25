@@ -1,0 +1,18 @@
+{
+    "hospitals": 90,
+    "proposed_city_corrections": 17,
+    "standardized_city_records": 69,
+    "proposed_district_corrections": 0,
+    "manual_updates_applied": 17,
+    "manual_updates_pending_verification": 17,
+    "manual_updates_without_source_url": 14,
+    "manual_identity_conflicts": 0,
+    "missing_addresses": 0,
+    "missing_cities": 0,
+    "partial_addresses": 34,
+    "duplicate_review_records": 4,
+    "pending_review": 50,
+    "verified_locations": 0,
+    "deleted_hospital_records": 0,
+    "automatically_merged_hospitals": 0
+}

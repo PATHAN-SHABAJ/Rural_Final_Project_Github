@@ -1,0 +1,20 @@
+{
+    "district": "kadapa",
+    "status": "PARTIAL",
+    "id_collection_status": "SUCCESS",
+    "portal_expected_hospitals": 100,
+    "available_hospital_ids": 100,
+    "target_hospitals": 1,
+    "hospital_records": 1,
+    "completed_hospitals": 1,
+    "failed_records": 0,
+    "doctor_specialization_records": 9,
+    "unique_hospital_doctor_name_pairs": 7,
+    "total_specialization_records": 11,
+    "unique_specializations": 5,
+    "hospitals_without_doctors": [],
+    "test_mode": true,
+    "access_blocked": false,
+    "execution_minutes": 0.57,
+    "collected_at": "2026-12-23T17:55:44.121406+05:30"
+}

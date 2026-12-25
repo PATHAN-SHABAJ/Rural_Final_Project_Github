@@ -1,0 +1,2 @@
+﻿hospital_id,hospital_name,house_no,street,locality,municipality,district,hospital_type,established_year,data_source,collected_at,candidate_count,candidate_portal_rows,matching_status
+EHS5803,SRI SRI HOLISTIC HOSPITALS,3-223,CHRISTIAN LANE,--NA--,--NA--,YSR KADAPA,Corporate,2017,WJHS,2026-12-18T23:46:01.173945+05:30,1,62,AMBIGUOUS_MATCH

@@ -1,0 +1,9 @@
+{
+    "district": "kadapa",
+    "expected_records": 100,
+    "collected_records": 100,
+    "missing_records": 0,
+    "status": "SUCCESS",
+    "page_warnings": [],
+    "collected_at": "2026-12-23T17:55:38.154068+05:30"
+}

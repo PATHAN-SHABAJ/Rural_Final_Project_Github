@@ -1,0 +1,5 @@
+﻿hospital_id,hospital_name,house_no,street,locality,municipality,district,hospital_type,established_year,data_source,collected_at,candidate_count,candidate_portal_rows,matching_status
+EHS110889,KUMAR ORTHO AND MULTISPECIALITY HOSPITAL,"Plot no: 38, Vidyut Nagar",--NA--,--NA--,--NA--,ANANTHAPURAMU,Corporate,2021,WJHS,2026-12-16T21:53:59.409936+05:30,2,83|84,AMBIGUOUS_MATCH
+EHS4270,KUMAR ORTHO AND MULTISPECIALITY HOSPITAL,"Plot no: 38, Vidyut Nagar",--NA--,--NA--,--NA--,ANANTHAPURAMU,Corporate,2021,WJHS,2026-12-16T21:57:46.441575+05:30,2,83|84,AMBIGUOUS_MATCH
+EHS1759,Saveera  Institute of Medical sciences pvt ltd,1-1348,--NA--,KAKKALAPALLI (RURAL),ANANTAPUR - U,ANANTHAPURAMU,Corporate,2011,WJHS,2026-12-16T21:56:06.185791+05:30,2,92|93,AMBIGUOUS_MATCH
+EHS955,Saveera Institute of Medical Sciences Pvt Ltd,1-1348,--NA--,--NA--,--NA--,ANANTHAPURAMU,Corporate,2015,WJHS,2026-12-16T22:00:42.199583+05:30,2,92|93,AMBIGUOUS_MATCH
